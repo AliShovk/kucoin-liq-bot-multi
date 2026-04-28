@@ -4,6 +4,11 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 
 
+def _parse_csv_env(name: str, default: str) -> list[str]:
+    raw = os.getenv(name, default)
+    return [item.strip().upper() for item in raw.split(",") if item.strip()]
+
+
 class Config:
     # Telegram
     TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
@@ -11,6 +16,8 @@ class Config:
     TELEGRAM_CHANNEL = os.getenv("TELEGRAM_CHANNEL", "")
     TRADE_TELEGRAM_BOT_TOKEN = os.getenv("TRADE_TELEGRAM_BOT_TOKEN", TELEGRAM_BOT_TOKEN)
     TRADE_TELEGRAM_CHAT_ID = os.getenv("TRADE_TELEGRAM_CHAT_ID", TELEGRAM_CHAT_ID)
+
+    BYBIT_TARGET_SYMBOLS = _parse_csv_env("BYBIT_TARGET_SYMBOLS", "BTCUSDT,ETHUSDT")
 
     # Bybit — ликвидации
     # Минимальный объём ликвидации (USD) для попадания в агрегатор

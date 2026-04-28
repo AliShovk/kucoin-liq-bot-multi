@@ -494,10 +494,10 @@ class TradingBot:
 
     async def run(self):
         logger.info("=== Bybit Liquidation Bot started ===")
-        logger.info("Monitoring %d symbols | BB(%d, %.1f) | "
+        logger.info("Monitoring %d target symbols: %s | BB(%d, %.1f) | "
                      "LONG threshold: $%.0f | SHORT threshold: $%.0f | "
                      "Aggregation: %ds | Min size: $%.0f",
-                     len(self.symbols), Config.BOLLINGER_PERIOD,
+                     len(self.symbols), ", ".join(self.symbols), Config.BOLLINGER_PERIOD,
                      Config.BOLLINGER_STD, Config.BYBIT_LONG_THRESHOLD,
                      Config.BYBIT_SHORT_THRESHOLD,
                      Config.BYBIT_AGGREGATION_INTERVAL, Config.BYBIT_MIN_SIZE)
@@ -512,8 +512,8 @@ class TradingBot:
 
         await self.notifier.send(
             f"📡 <b>Liquidation Bot запущен</b>\n"
-            f"Биржа: Bybit (все символы)\n"
-            f"Мониторинг: <b>{len(self.symbols)} пар</b>\n"
+            f"Биржа: Bybit\n"
+            f"Мониторинг: <b>{', '.join(self.symbols)}</b>\n"
             f"LONG порог: ${Config.BYBIT_LONG_THRESHOLD:,.0f}\n"
             f"SHORT порог: ${Config.BYBIT_SHORT_THRESHOLD:,.0f}\n"
             f"Агрегация: {Config.BYBIT_AGGREGATION_INTERVAL}с\n"
