@@ -9,6 +9,10 @@ def _parse_csv_env(name: str, default: str) -> list[str]:
     return [item.strip().upper() for item in raw.split(",") if item.strip()]
 
 
+def _get_symbol_threshold(symbol: str, side: str, fallback: float) -> float:
+    return float(os.getenv(f"{symbol}_{side}_THRESHOLD", str(fallback)))
+
+
 class Config:
     # Telegram
     TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
@@ -28,6 +32,13 @@ class Config:
     BYBIT_SHORT_THRESHOLD = float(os.getenv("BYBIT_SHORT_THRESHOLD", "50000"))
     # Интервал агрегации ликвидаций (секунды)
     BYBIT_AGGREGATION_INTERVAL = int(os.getenv("BYBIT_AGGREGATION_INTERVAL", "10"))
+    BTC_LONG_THRESHOLD = _get_symbol_threshold("BTC", "LONG", BYBIT_LONG_THRESHOLD)
+    BTC_SHORT_THRESHOLD = _get_symbol_threshold("BTC", "SHORT", BYBIT_SHORT_THRESHOLD)
+    ETH_LONG_THRESHOLD = _get_symbol_threshold("ETH", "LONG", BYBIT_LONG_THRESHOLD)
+    ETH_SHORT_THRESHOLD = _get_symbol_threshold("ETH", "SHORT", BYBIT_SHORT_THRESHOLD)
+    STOP_BUFFER_PCT = float(os.getenv("STOP_BUFFER_PCT", "0.0015"))
+    SYMBOL_COOLDOWN_SECONDS = int(os.getenv("SYMBOL_COOLDOWN_SECONDS", "900"))
+    SIGNAL_LOG_CSV = os.getenv("SIGNAL_LOG_CSV", "signals.csv")
 
     # Price Reclaim — цена должна вернуться через экстремум выноса
     # Процент отката от экстремума для подтверждения reclaim (0.002 = 0.2%)
